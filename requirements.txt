@@ -1,0 +1,3 @@
+# Keep in step with pyproject.toml. Streamlit Cloud can read this file when the app goes online.
+plotly>=7.3.0
+streamlit>=1.69.0

@@ -1,0 +1,54 @@
+# The look of divyaduraisamy.org: cream on black, or black on cream when the computer is in light mode.
+[theme]
+font = "Rubik, sans-serif"
+headingFont = "'Londrina Solid', sans-serif"
+headingFontWeights = [400, 400, 400, 400, 400, 400]
+
+[theme.dark]
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#1d1a13"
+textColor = "#f2ead3"
+primaryColor = "#f2ead3"
+borderColor = "#8d8670"
+
+[theme.light]
+backgroundColor = "#f2ead3"
+secondaryBackgroundColor = "#e6dbbc"
+textColor = "#000000"
+primaryColor = "#000000"
+borderColor = "#6d6650"
+
+# The fonts are kept in static/fonts with their licenses, so nothing is loaded from the web.
+[[theme.fontFaces]]
+family = "Rubik"
+url = "app/static/fonts/Rubik-Variable.ttf"
+style = "normal"
+weight = "300 900"
+
+[[theme.fontFaces]]
+family = "Rubik"
+url = "app/static/fonts/Rubik-Italic-Variable.ttf"
+style = "italic"
+weight = "300 900"
+
+[[theme.fontFaces]]
+family = "Londrina Solid"
+url = "app/static/fonts/LondrinaSolid-Regular.ttf"
+style = "normal"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Neat Handwriting"
+url = "app/static/fonts/neat-handwriting.woff2"
+style = "normal"
+weight = 400
+
+[server]
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# "viewer" keeps the menu where players can switch between light and dark.
+toolbarMode = "viewer"

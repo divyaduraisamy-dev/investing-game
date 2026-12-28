@@ -1,0 +1,22 @@
+# What the app needs. Keep requirements.txt in step with the list below.
+
+[project]
+name = "investing-game"
+version = "0.1.0"
+description = "Investing Game: a beginner's practice game about investing, risk and staying calm"
+requires-python = ">=3.13"
+dependencies = [
+    "plotly>=7.3.0",
+    "streamlit>=1.69.0",
+]
+
+[tool.uv]
+package = false
+python-preference = "only-managed"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
