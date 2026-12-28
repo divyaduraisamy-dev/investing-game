@@ -13,5 +13,7 @@ A beginner's investing game in Streamlit. Read README.md first.
 - Words players see: plain language, no emojis, no dashes or hyphens (tests check). Say "down 3%", not "-3%".
 - No real companies, tickers or advice. The disclaimer stays at the top of every screen and at the end.
 - Badges rate the decision, never the result. Keep luck and skill apart in every explanation.
+- The game's name sits in a bar fixed to the top of every screen (`look.header`) and is the largest text on the
+  page. Keep other headings smaller, and leave room beside it for Streamlit's own buttons.
 - The look follows divyaduraisamy.org: cream and black, Londrina Solid headings, Rubik text, fonts from
   `static/fonts` only.

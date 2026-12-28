@@ -22,16 +22,25 @@ GRID = {"dark": "#2c281d", "light": "#d6cba9"}
 
 CSS = """
 <style>
-  :root { --sketch: 255px 18px 225px 18px / 18px 225px 18px 255px; }
+  :root { --sketch: 255px 18px 225px 18px / 18px 225px 18px 255px; --head: 5.6rem; --side: clamp(1rem, 6vw, 5rem); }
   .stApp { --line: color-mix(in srgb, currentColor 45%, transparent); --quiet: light-dark(#4a463c, #c9c1a9);
     --soft: color-mix(in srgb, currentColor 7%, transparent); --paper: light-dark(#f2ead3, #000000);
     --safe: light-dark(#1b6a33, #8fd8a3); --high: light-dark(#8a4f00, #f3c46b); --trap: light-dark(#b0241a, #ff9a90); }
-  .block-container { max-width: 76rem; padding-top: 3.4rem; padding-bottom: 4rem; }
-  h1 { font-size: clamp(2.1rem, 5vw, 3rem) !important; padding: 0 0 0.3rem !important; }
+  .block-container { max-width: 76rem; padding: calc(var(--head) + 1.2rem) var(--side) 4rem; }
+
+  /* The game's name, in a bar that stays at the top while the page scrolls under it. Streamlit's own
+     menu sits on the same bar, so its strip is see through and just as tall. */
+  .gamehead { position: fixed; inset: 0 0 auto 0; z-index: 999980; height: var(--head); background: var(--paper); border-bottom: 1px solid currentColor; }
+  .gamehead p { display: flex; align-items: center; box-sizing: border-box; height: 100%; max-width: 76rem; margin: 0 auto; padding: 0 var(--side);
+    font-family: "Neat Handwriting", "Rubik", sans-serif; font-size: 3.3rem; line-height: 1; white-space: nowrap; }
+  [data-testid="stHeader"] { height: var(--head) !important; background: transparent !important; }
+  [data-testid="stToolbar"] { height: 100% !important; }
+  [data-testid="stMain"] { scroll-padding-top: calc(var(--head) + 1rem); }
+
+  h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem) !important; padding: 0 0 0.3rem !important; }
   h2 { font-size: 1.8rem !important; } h3 { font-size: 1.4rem !important; }
   .stApp [data-testid="stMarkdownContainer"] p, .stApp [data-testid="stMarkdownContainer"] li { line-height: 1.55; }
   p.say { font-size: 1.08rem; line-height: 1.6; margin: 0 0 0.7rem; max-width: 42rem; }
-  p.hand { font-family: "Neat Handwriting", "Rubik", sans-serif; font-size: 1.5rem; line-height: 1.3; margin: 0 0 0.5rem; }
   p.kicker { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--quiet); margin: 0; }
   p.quiet { color: var(--quiet); margin: 0 0 0.5rem; line-height: 1.5; }
   p.notice { border: 2px solid var(--line); border-radius: var(--sketch); padding: 0.6rem 1.1rem; margin: 0; font-size: 0.92rem; line-height: 1.45; }
@@ -99,7 +108,7 @@ CSS = """
   [data-testid="stTable"] table { font-size: 0.95rem; } [data-testid="stTable"] th, [data-testid="stTable"] th * { color: inherit !important; font-weight: 600; }
   [data-testid="stElementToolbar"] { display: none; }
   @media (max-width: 640px) {
-    p.hand { font-size: 1.3rem; } .block-container { padding-left: 1rem; padding-right: 1rem; }
+    :root { --head: 4.4rem; } .gamehead p { font-size: 2.05rem; }
     .st-key-topbar { grid-template-columns: repeat(2, 1fr); gap: 0.45rem; }
     .st-key-topbar > div:last-child { grid-column: 1 / -1; }
     [data-testid="stMetricValue"], [data-testid="stMetricValue"] * { font-size: 1.5rem; }
@@ -110,6 +119,11 @@ CSS = """
 
 def apply() -> None:
     st.html(CSS)
+
+
+def header(name: str) -> None:
+    """The game's name, fixed to the top of every screen."""
+    st.html(f'<div class="gamehead"><p>{escape(name)}</p></div>')
 
 
 # ---------- Words for numbers ----------

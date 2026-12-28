@@ -18,6 +18,7 @@ import look
 import scenarios as sc
 from look import change, money, money_change, plain
 
+NAME = "Investing Game"
 DEFAULTS = {"money": 10_000, "years": 10, "profile": "balanced", "seed": 7}
 
 
@@ -112,12 +113,6 @@ def on_change_setup() -> None:
 # ---------- Pieces used on more than one screen ----------
 
 
-def top(notice: bool = True) -> None:
-    look.paragraph("Investing Game", kind="hand")
-    if notice:
-        look.paragraph(sc.DISCLAIMER, kind="notice")
-
-
 def top_bar(p: engine.Portfolio, number: int, moved: float | None, since: str) -> None:
     """Portfolio value, cash, allocation, round and risk score."""
     with st.container(key="topbar"):
@@ -164,7 +159,7 @@ def when(setup: engine.Setup, turn_index: int) -> str:
 
 
 def setup_screen() -> None:
-    top()
+    look.paragraph(sc.DISCLAIMER, kind="notice")
     st.title("Practice investing without losing real money", anchor=False)
     look.paragraph("Ten rounds, one decision in each. Prices will crash, headlines will shout and friends will brag. You will "
                    "see what your choice did to your money, and why.")
@@ -202,7 +197,7 @@ def round_screen(game: engine.Game) -> None:
     index = len(game.turns)
     rnd = sc.ROUNDS[index]
     opened, news = engine.open_round(game, rnd)
-    top()
+    look.paragraph(sc.DISCLAIMER, kind="notice")
     top_bar(opened, index + 1, opened.total / game.portfolio.total - 1 if news else None, "on the news")
 
     left, right = st.columns([3, 2], gap="large")
@@ -258,7 +253,7 @@ def debrief_screen(game: engine.Game) -> None:
     rnd = sc.ROUND_BY_KEY[turn.round_key]
     choices = {c.key: c for c in rnd.choices}
     choice, chosen, end = choices[turn.chosen.choice_key], turn.chosen, turn.end
-    top()
+    look.paragraph(sc.DISCLAIMER, kind="notice")
     top_bar(end, number, turn.change, "this round")
 
     left, right = st.columns([3, 2], gap="large")
@@ -347,7 +342,7 @@ def math_table(turn: engine.Turn) -> None:
 def summary_screen(game: engine.Game) -> None:
     setup, final = game.setup, game.portfolio
     gain, gap = final.total - setup.money, final.total - game.benchmark
-    top()
+    look.paragraph(sc.DISCLAIMER, kind="notice")
     st.title("How it ended", anchor=False)
     look.facts([
         ("You finished with", money(final.total), f"{change(gain / setup.money)} in {setup.years} years"),
@@ -438,9 +433,10 @@ def against(turn: engine.Turn) -> str:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Investing Game", page_icon=":material/show_chart:", layout="wide")
+    st.set_page_config(page_title=NAME, page_icon=":material/show_chart:", layout="wide")
     start_state()
     look.apply()
+    look.header(NAME)
     game = st.session_state.game
     screen = st.session_state.screen
     if screen == "round":
