@@ -109,6 +109,11 @@ CSS = """
   [data-testid="stElementToolbar"] { display: none; }
   @media (max-width: 640px) {
     :root { --head: 4.4rem; } .gamehead p { font-size: 2.05rem; }
+    /* Online, Streamlit adds buttons (Share, GitHub and so on) that don't fit beside the name on a phone, so
+       they get a slim row of their own and the name sits under them, a little larger. */
+    :root:has([data-testid="stToolbarActionButton"]) { --head: 5.8rem; }
+    :root:has([data-testid="stToolbarActionButton"]) .gamehead p { align-items: flex-end; padding-bottom: 0.55rem; font-size: 2.5rem; }
+    :root:has([data-testid="stToolbarActionButton"]) [data-testid="stHeader"] { height: 2.5rem !important; min-height: 0 !important; }
     .st-key-topbar { grid-template-columns: repeat(2, 1fr); gap: 0.45rem; }
     .st-key-topbar > div:last-child { grid-column: 1 / -1; }
     [data-testid="stMetricValue"], [data-testid="stMetricValue"] * { font-size: 1.5rem; }
